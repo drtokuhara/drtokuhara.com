@@ -2,8 +2,10 @@ import { NextResponse } from 'next/server';
 
 export function middleware(request) {
   const { pathname } = request.nextUrl;
+  // Rebuild lock-down stays, but App Store privacy URL must remain live.
+  const allowedPaths = new Set(['/', '/my-cataract-drops', '/app-privacy']);
 
-  if (pathname === '/') {
+  if (allowedPaths.has(pathname)) {
     return NextResponse.next();
   }
 
